@@ -13,7 +13,8 @@
 // Optional: --require <file> asserts a file exists in the output;
 // --min-redirects <n> asserts <dir>/.htaccess has at least n Redirect lines.
 
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync, realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 export function check(dist, { require = [], minRedirects = 0 } = {}) {
@@ -91,4 +92,13 @@ function main(argv) {
   console.log(`OK: ${pages} pages, links valid`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main(process.argv.slice(2));
+function isEntryPoint() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isEntryPoint()) main(process.argv.slice(2));
