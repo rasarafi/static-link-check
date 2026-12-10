@@ -1,0 +1,10 @@
+{
+  "name": "static-link-check",
+  "version": "0.1.0",
+  "description": "Pre-deploy internal link checker for built static sites that catches Unicode normalization mismatches",
+  "type": "module",
+  "bin": { "static-link-check": "bin/static-link-check.mjs" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
