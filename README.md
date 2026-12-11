@@ -35,7 +35,14 @@ npm test    # node:test, no dependencies
 
 External links are not checked. Node 18+.
 
+Run it on Linux or in CI. macOS file systems look names up regardless of Unicode
+normalization, so there the mismatch check cannot fire.
+
+For general link checking (external URLs, anchors, many formats) use a full tool
+such as [lychee](https://github.com/lycheeverse/lychee). This one does one narrow
+job that those tools smooth over.
+
 ## Origin
 
-Extracted from the pre-deploy check of a Bengali-language static site, where
-normalization-mismatched file names made correct-looking links return 404.
+Extracted from the pre-deploy check of a static site with non-ASCII file names,
+where normalization-mismatched names made correct-looking links return 404.
